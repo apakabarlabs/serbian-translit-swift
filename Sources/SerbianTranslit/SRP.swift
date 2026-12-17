@@ -32,4 +32,24 @@ public enum SRP {
   public static func toLat(_ text: String) -> String {
     Table.srpCyrToLat.apply(text)
   }
+
+  /// Converts Serbian Cyrillic to Latin throughout the text for speech comparison.
+  /// This includes quoted text, links, addresses, handles and mixed-case words.
+  public static func toLatForSpeech(_ text: String) -> String {
+    let normalized = text.precomposedStringWithCanonicalMapping
+    return Table.srpCyrToLat.splitPreservingDelimiters(normalized).map(speechPart).joined()
+      .precomposedStringWithCanonicalMapping
+  }
+
+  private static func speechPart(_ part: String) -> String {
+    let letters = Table.srpCyrToLat.letters
+    let uppercase = CasePattern.detect(part) == .upper
+    return part.decomposedStringWithCanonicalMapping.unicodeScalars.map { scalar -> String in
+      let original = String(scalar)
+      let key = original.lowercased()
+      guard let latin = letters.singles[key] ?? letters.digraphs[key] else { return original }
+      guard scalar.properties.isUppercase else { return latin }
+      return (uppercase ? CasePattern.upper : .title).apply(to: latin)
+    }.joined()
+  }
 }

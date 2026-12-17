@@ -13,7 +13,10 @@ let latin = SRP.toLat("Њујорк")
 let montenegrin = CNR.toCyr("śever")
 ```
 
-The converter does not transliterate scheme URLs containing `://`, links beginning with
+For speech comparison, ``SRP/toLatForSpeech(_:)`` converts Serbian Cyrillic everywhere,
+including quotes, links and mixed-case words.
+
+Standard conversion does not transliterate scheme URLs containing `://`, links beginning with
 lowercase `www.`, email addresses, hashtags, mentions, Latin words containing `w`, `x`,
 `y`, or `q`, or mixed-case words longer than two characters such as `iPhone`. It protects
 text in paired straight quotes (`"…"`), Serbian low-opening quotes closed by `"`, `”`, or
@@ -36,6 +39,7 @@ conversion additionally supports `ś` and `ź` and their Cyrillic combining-acce
 - ``SRP``
 - ``SRP/toCyr(_:)``
 - ``SRP/toLat(_:)``
+- ``SRP/toLatForSpeech(_:)``
 
 ### Montenegrin
 

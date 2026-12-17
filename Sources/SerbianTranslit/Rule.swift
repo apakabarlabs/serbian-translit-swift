@@ -89,7 +89,7 @@ struct Rule {
       })
   }
 
-  private func splitPreservingDelimiters(_ text: String) -> [String] {
+  func splitPreservingDelimiters(_ text: String) -> [String] {
     let source = text as NSString
     var parts: [String] = []
     var lastEnd = 0

@@ -38,7 +38,14 @@ CNR.toCyr("śever")
 CNR.toLat("с́евер")
 ```
 
-## Behaviour
+## Speech comparison (0.5.0 and later)
+
+Use `SRP.toLatForSpeech("Каже „Ћао!”")` to get `Kaže „Ćao!”` for comparison
+with a Latin-script transcript. This converts Serbian Cyrillic throughout
+the text, including links, email addresses, hashtags, mentions and mixed-case
+words. Keep the original for display and for opening links.
+
+## Standard conversion
 
 - **Digraphs** `lj`, `nj`, `dž` (Latin) ↔ `љ`, `њ`, `џ` (Cyrillic) with
   case preservation (`Nj` in title-case position, `NJ` inside all-caps).

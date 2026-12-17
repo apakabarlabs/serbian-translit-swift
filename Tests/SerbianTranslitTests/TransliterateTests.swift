@@ -20,6 +20,7 @@ struct TransliterateTests {
 
   struct TestData: Codable {
     let tests: [TestSection]
+    let speech: [TestCase]
   }
 
   struct LoadedTestCase: CustomTestStringConvertible {
@@ -71,6 +72,11 @@ struct TransliterateTests {
       result == testCase.want,
       "[\(testCase.section)] \(route) '\(testCase.text)': \(comparison)"
     )
+  }
+
+  @Test(arguments: testData.speech)
+  func serbianSpeech(testCase: TestCase) {
+    #expect(SRP.toLatForSpeech(testCase.text) == testCase.want)
   }
 
   @Test
